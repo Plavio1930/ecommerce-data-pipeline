@@ -7,6 +7,20 @@ The order data is simulated, with errors added on purpose.
 REST API -> bronze (raw JSON) -> silver (clean CSV) -> SQL tables -> gold (reports)
                                      \-> quarantine (rejected rows + reason)
 ```
+## Results
+
+Two days of simulated orders, including errors added on purpose:
+
+| Step | Records |
+|---|---|
+| Fetched from the API | 47 (22 on day 1, 25 on day 2) |
+| Rejected to quarantine, with a reason | 6 |
+| Duplicates and older versions removed | 7 |
+| Clean orders loaded into SQL | 34 |
+
+- **Incremental:** day 2 fetched 25 changed records instead of all 44
+- **Safe to re-run:** fetching everything again still gives 34 clean orders
+- **Tested:** 9 unit tests cover the cleaning rules
 
 ## Run it
 
@@ -39,7 +53,7 @@ Start over: delete the `lake` folder, `shop.db` and `source/shop_orders.json`.
 | `sql/` | Table definitions and reports |
 | `tests/` | Run with `python -m pytest` |
 
-## Azure mode
+## Azure mode(not yet tested)
 
 `pip install -r requirements-azure.txt`, sign in with `az login`, then set
 `STORAGE_MODE=azure` and `AZURE_STORAGE_ACCOUNT=<your account>`.
