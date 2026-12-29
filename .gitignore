@@ -1,0 +1,9 @@
+.venv/
+.idea/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.env
+lake/
+shop.db
+source/shop_orders.json
